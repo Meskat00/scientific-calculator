@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The name under the icon; the full name is too long to fit there. -->
+    <string name="app_name">Calculator</string>
+    <string name="full_name">A Physicist\'s Perspective Scientific Calculator</string>
+</resources>

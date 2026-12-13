@@ -1,0 +1,93 @@
+/* Calculator faceplate: an original design. */
+:root {
+  --page: #e9e7e2;
+  --body: #2c3038;
+  --body-edge: #1d2026;
+  --key-fn: #3d424c;
+  --key-fn-text: #f2f2f2;
+  --key-num: #d9d6cf;
+  --key-num-text: #1d2026;
+  --key-accent: #c8643c;
+  --shift: #f0c94a;
+  --alpha: #ef6b5f;
+  --app: #6cc9dc;
+  --screen-frame: #15171b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: #222; }
+main { max-width: 460px; margin: 0 auto; padding: 16px 12px 32px; }
+
+/* The calculator: an SVG drawing (face-art.ts) with the LCD and the key buttons laid over it. */
+.calc { position: relative; max-width: 420px; margin: 0 auto; user-select: none; -webkit-user-select: none; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.32)); }
+.face { position: relative; width: 100%; }
+.face-art { display: block; width: 100%; height: auto; }
+
+/* The LCD sits in the drawing's window; its glass colour matches the canvas (LCD_GLASS). */
+.screen { position: absolute; background: rgb(196, 206, 186); overflow: hidden; border-radius: 2px; }
+.screen::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0) 60%),
+              linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0, rgba(0, 0, 0, 0) 6px); }
+.lcd { display: block; width: 100%; height: 100%; }
+.calc.off .screen::after { background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%); }
+
+/* Buttons over the drawn keys: invisible until pressed, hovered or focused. */
+.keys { position: absolute; inset: 0; pointer-events: none; }
+.key { position: absolute; pointer-events: auto; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; font-size: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.key:hover { background: rgba(255, 255, 255, 0.06); }
+.key:active, .key.pressed { background: rgba(0, 0, 0, 0.32); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5); transform: translateY(1px); }
+.key:focus-visible { outline: 2px solid #7cc6e4; outline-offset: 2px; }
+.kind-pad:hover { background: rgba(255, 255, 255, 0.1); }
+/* A latched SHIFT or ALPHA key shows a ring in its colour. */
+.calc[data-modifier='shift'] .key-shift { box-shadow: 0 0 0 2px #f4cf55; }
+.calc[data-modifier='alpha'] .key-alpha { box-shadow: 0 0 0 2px #ff6a5e; }
+.calc.busy .screen { cursor: progress; }
+
+/* Milestone-2 review aid: removed in M3. */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* QR (milestone 11): the link under the calculator and the viewer page. */
+.qr-open { display: block; text-align: center; margin: 12px auto 0; font-size: 0.9rem; color: #1f5fae; }
+#qr-viewer { display: none; }
+body.viewing-qr #app { display: none; }
+body.viewing-qr #qr-viewer { display: block; }
+.qv { background: #fbfaf7; border-radius: 14px; padding: 14px 16px 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+.qv h1 { font-size: 1.1rem; margin: 6px 0 10px; }
+.qv h2 { font-size: 0.95rem; margin: 14px 0 6px; color: #333; }
+.qv-back { color: #1f5fae; font-size: 0.9rem; }
+.qv-line { margin: 2px 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.qv-note { margin: 16px 0 0; font-size: 0.8rem; color: #666; }
+.qv-table-wrap { overflow-x: auto; }
+.qv-table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.qv-table th, .qv-table td { border: 1px solid #d7d3cb; padding: 3px 8px; text-align: right; }
+.qv-table th { background: #efece6; }
+.qv-plot { margin: 0; }
+.qv-plot svg { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; }
+.plot .grid { stroke: #e6e3dd; stroke-width: 1; }
+.plot .axis { stroke: #888; stroke-width: 1.2; }
+.plot .frame { fill: none; stroke: #bbb; }
+.plot .tick { font-size: 10px; fill: #666; }
+.plot .legend { font-size: 12px; }
+.plot .dot { fill: #b4432a; }
+.plot .mark { fill: #fff; stroke: #b4432a; stroke-width: 2; }
+.plot .bar { fill: #6f9bd1; }
+.plot .shade { fill: rgba(31, 95, 174, 0.2); }
+.plot .band { fill: rgba(47, 125, 74, 0.5); }
+
+/* Key-legend list (?) */
+.help-open { display: block; margin: 12px auto 0; font: inherit; font-size: 0.85rem; padding: 6px 14px; border-radius: 16px; border: 1px solid #b9b5ad; background: #f7f5f1; color: #222; cursor: pointer; }
+.help-open:focus-visible, .help-close:focus-visible { outline: 2px solid #2f6fb3; outline-offset: 2px; }
+.help { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.55); display: flex; align-items: flex-start; justify-content: center; padding: 24px 10px; z-index: 20; overflow: auto; }
+.help[hidden] { display: none; }
+.help-box { background: #fbfaf7; color: #1b1d22; max-width: 640px; width: 100%; border-radius: 12px; padding: 14px 16px 18px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4); }
+.help-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.help-title { font-size: 1.05rem; margin: 0; }
+.help-close { font: inherit; padding: 5px 12px; border-radius: 14px; border: 1px solid #b9b5ad; background: #fff; cursor: pointer; }
+.help-intro { font-size: 0.85rem; color: #444; margin: 8px 0 10px; }
+.help-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.help-table th, .help-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e2ded6; vertical-align: top; }
+.help-table thead th { position: sticky; top: 0; background: #fbfaf7; }
+.help-table .h-shift { color: #8a6500; }
+.help-table .h-alpha { color: #b3261e; }
