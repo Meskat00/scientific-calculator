@@ -15,18 +15,21 @@ It works offline and keeps your settings and memory between uses.
 
 ## Download
 
-Get the files from the [latest release](https://github.com/Meskat00/scientific-calculator/releases/latest).
+- **Windows:** [APhysicistsPerspective-ScientificCalculator-0.1.0-windows-x64.exe](https://github.com/Meskat00/scientific-calculator/raw/main/downloads/APhysicistsPerspective-ScientificCalculator-0.1.0-windows-x64.exe)
+- **Android:** [APhysicistsPerspective-ScientificCalculator-0.1.0-android.apk](https://github.com/Meskat00/scientific-calculator/raw/main/downloads/APhysicistsPerspective-ScientificCalculator-0.1.0-android.apk)
+
+Both files are also in the [downloads](downloads) folder.
 
 ### Windows (10 or 11)
 
-1. Download `APhysicistsPerspective-ScientificCalculator-0.1.0-windows-x64.exe`.
+1. Download the Windows file above.
 2. Double-click it. It is a single file and needs no installing.
 3. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
    This appears because the file is not signed with a paid certificate.
 
 ### Android (5.0 or newer)
 
-1. Download `APhysicistsPerspective-ScientificCalculator-0.1.0-android.apk` on your phone.
+1. Download the Android file above on your phone.
 2. Open it. If Android asks, allow your browser or file manager to **Install unknown apps**.
 3. Tap **Install**. The app appears as **Calculator**.
 
